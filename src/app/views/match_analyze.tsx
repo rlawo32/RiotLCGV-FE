@@ -1,6 +1,6 @@
 'use client'
 
-import * as Style from "./match_analyze.stlye";
+import * as Style from "./match_analyze.style";
 import React from "react";
 
 import { getGameDuration } from "../component/match_tool";

@@ -50,10 +50,14 @@ const MainSidebar = (props : {selectView:number, changeView:any}) => {
                     플레이어
                 </button>
                 <button onClick={() => btnClick(4)} ref={(btn:any) => (btnRef.current[4] = btn)}>
+                    <FontAwesomeIcon icon={icon_player} className="btn_icon"/>
+                    챔피언
+                </button>
+                <button onClick={() => btnClick(5)} ref={(btn:any) => (btnRef.current[5] = btn)}>
                     <FontAwesomeIcon icon={icon_patch} className="btn_icon"/>
                     패치 노트
                 </button>
-                <button onClick={() => btnClick(5)} ref={(btn:any) => (btnRef.current[5] = btn)}>
+                <button onClick={() => btnClick(6)} ref={(btn:any) => (btnRef.current[6] = btn)}>
                     <FontAwesomeIcon icon={icon_shuffle} className="btn_icon"/>
                     팀 섞기
                 </button>

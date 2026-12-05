@@ -1095,7 +1095,7 @@ export const WinningStreakLine = styled('tr')<{$cnt:number, $url:string}>`
                                 // $cnt === 5 ? -100 : 
                                 // $cnt === 6 ? -120 :
                                 $cnt === 5 ? -390 :
-                                $cnt === 6 ? -430 :
+                                $cnt === 6 ? -410 :
                                 $cnt >= 7 ? -15 : 0}px;
 `;
 

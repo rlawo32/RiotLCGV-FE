@@ -1,15 +1,12 @@
 import styled from "styled-components";
 
 export const MainHeader = styled('div')`
-    @media (max-width: 480px) {
-        height: 42px;
-        margin: 0 auto 10px;
-    }
     position: relative;
     width: 100%;
     max-width: 1024px;
-    height: 52px;
-    padding: 4px 16px;
+    min-width: 0;
+    flex-shrink: 0;
+    padding: 6px 12px;
     margin: 10px auto 9px;
     border-bottom: 1px solid rgba(98, 101, 245, 0.22);
     background: linear-gradient(
@@ -54,61 +51,72 @@ export const MainHeader = styled('div')`
     }
 
     .header_container {
+        position: relative;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
+        gap: 6px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    @media (max-width: 768px) {
+        padding: 4px 6px;
+    }
+
+    @media (max-width: 480px) {
+        padding: 6px 2px;
+        margin: 0 auto 10px;
     }
 `;
 
 export const HeaderItem = styled('button')<{$selected:boolean}>`
-    @media (max-width: 768px) {
-        font-size: 1.1rem;
-    }
-    @media (max-width: 480px) {
-        height: 36px;
-        padding: 0 4px;
-        font-size: .9rem;
-    }
-    flex: 1 0;
+    flex: 1 0 80px;
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     height: 46px;
-    min-width: 35px;
+    min-width: 0;
     padding: 0 10px;
-    display: flex;
-    align-items: center;
     gap: 2px;
-    border: none;
-    background: transparent;
+    border: 1px solid ${({ $selected }) => $selected ? 'rgba(110, 154, 255, 0.5)' : 'transparent'};
+    border-radius: 8px;
+    background: ${({ $selected }) => $selected ? 'rgba(65, 105, 190, 0.2)' : 'transparent'};
     font-size: 1.4rem;
-    color: ${({ $selected }) => $selected ? "rgba(123, 125, 255, 0.75)" : "rgba(220, 220, 235, 0.85)"};
+    color: ${({ $selected }) => $selected ? '#a8c6ff' : 'rgba(220, 225, 235, 0.85)'};
     font-weight: 500;
     cursor: pointer;
-    transition: color 0.2s ease, text-shadow 0.2s ease;
-    text-shadow: ${({ $selected }) => $selected ? "0 0 8px rgba(98, 101, 245, 0.45)" : "none"};
+    white-space: nowrap;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     
     &:hover {
-        color: rgba(138, 140, 255, 0.9);
+        color: #a8c6ff;
+        background: rgba(65, 105, 190, 0.15);
+        border-color: rgba(110, 154, 255, 0.3);
     }
 
-    &::after { 
-        content: ""; 
-        position: absolute; 
-        left: 18%; 
-        bottom: 0; 
-        width: 64%; 
-        height: 2px; 
-        border-radius: 10px; 
-        opacity: ${({ $selected }) => ($selected ? 1 : 0)};
-         background: linear-gradient( 90deg, transparent, 
-                    #6265F5 25%, #B5B6FF 50%, 
-                    #6265F5 75%, transparent ); 
-        box-shadow: 0 0 6px rgba(98, 101, 245, 1), 
-                    0 0 15px rgba(98, 101, 245, 0.7), 
-                    0 0 30px rgba(98, 101, 245, 0.3); 
-        transition: opacity 0.2s ease, 
-        box-shadow 0.2s ease; 
+    &:focus-visible {
+        outline: 2px solid #6e9aff;
+        outline-offset: -2px;
+    }
+
+    .btn_icon { flex-shrink: 0; }
+
+    @media (max-width: 768px) {
+        flex-basis: 72px;
+        padding: 0 6px;
+        font-size: 1.2rem;
+    }
+
+    @media (max-width: 600px) {
+        flex-basis: calc((100% - 18px) / 4);
+    }
+
+    @media (max-width: 480px) {
+        height: 48px;
+        padding: 0 4px;
+        font-size: 1.1rem;
     }
 `;

@@ -49,9 +49,10 @@ export const MainView = styled('div')`
         z-index: 1;
 
         @media (max-width: 1024px) {
-            min-width: 1024px;
+            min-width: 0;
             padding: 5px 20px;
             overflow-x: auto;
+
         }
         @media (max-width: 768px) {
             min-width: 0;
