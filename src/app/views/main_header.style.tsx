@@ -1,19 +1,25 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
+
+const newBadgeBounce = keyframes`
+    0%, 60%, 100% { transform: translateX(-50%) translateY(0); }
+    15%, 35% { transform: translateX(-50%) translateY(-3px); }
+    25%, 45% { transform: translateX(-50%) translateY(0); }
+`;
 
 export const MainHeader = styled('div')`
     position: relative;
     width: 100%;
-    max-width: 1024px;
+    max-width: 928px;
     min-width: 0;
     flex-shrink: 0;
     padding: 6px 12px;
-    margin: 10px auto 9px;
+    margin: 10px auto 30px;
     border-bottom: 1px solid rgba(98, 101, 245, 0.22);
     background: linear-gradient(
             180deg,
             rgba(18, 15, 30, 0.98) 0%,
             rgba(10, 8, 18, 0.98) 100%);
-    overflow: hidden;
+    overflow: visible;
 
     &::before {
         content: "";
@@ -55,7 +61,7 @@ export const MainHeader = styled('div')`
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 6px;
+        gap: 28px 6px;
         width: 100%;
         min-width: 0;
     }
@@ -66,7 +72,7 @@ export const MainHeader = styled('div')`
 
     @media (max-width: 480px) {
         padding: 6px 2px;
-        margin: 0 auto 10px;
+        margin: 0 auto 30px;
     }
 `;
 
@@ -77,9 +83,9 @@ export const HeaderItem = styled('button')<{$selected:boolean}>`
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 46px;
+    height: 54px;
     min-width: 0;
-    padding: 0 10px;
+    padding: 0 10px 8px;
     gap: 2px;
     border: 1px solid ${({ $selected }) => $selected ? 'rgba(110, 154, 255, 0.5)' : 'transparent'};
     border-radius: 8px;
@@ -104,9 +110,44 @@ export const HeaderItem = styled('button')<{$selected:boolean}>`
 
     .btn_icon { flex-shrink: 0; }
 
+    .new_badge {
+        position: absolute;
+        top: calc(100% - 3px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+        padding: 3px 8px;
+        border: 1px solid #ffb5c4;
+        border-radius: 6px;
+        background: linear-gradient(135deg, #ff3970, #ff765e);
+        box-shadow: 0 2px 8px rgba(255, 57, 112, 0.4);
+        font-size: 9px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: .3px;
+        color: #ffffff;
+        pointer-events: none;
+        animation: ${newBadgeBounce} 3s ease-in-out infinite;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-right: 5px solid transparent;
+            border-bottom: 5px solid #ff5869;
+            border-left: 5px solid transparent;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .new_badge { animation: none; }
+    }
+
     @media (max-width: 768px) {
         flex-basis: 72px;
-        padding: 0 6px;
+        padding: 0 6px 8px;
         font-size: 1.2rem;
     }
 
@@ -115,8 +156,10 @@ export const HeaderItem = styled('button')<{$selected:boolean}>`
     }
 
     @media (max-width: 480px) {
-        height: 48px;
-        padding: 0 4px;
+        height: 54px;
+        padding: 0 4px 8px;
         font-size: 1.1rem;
+
+        .new_badge { padding: 3px 6px; font-size: 8px; }
     }
 `;
