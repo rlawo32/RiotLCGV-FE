@@ -1077,26 +1077,26 @@ export const SummaryItem = styled('div')`
 export const WinningStreakLine = styled('tr')<{$cnt:number, $url:string}>`
     position: relative;
     background-image: ${({$cnt, $url}) => $cnt > 4 ? "url('"+$url+"public/redbluefire.png')" : $cnt > 2 ? "url('"+$url+"public/redfire.png')" : ""};
-    background-size: ${({$cnt}) => $cnt > 4 ? 100 : 50}%;
+    background-size: ${({$cnt}) => $cnt > 4 ? 900 : 450}px;
     background-repeat: repeat-x;
-    @media (max-width: 768px) {
+    /* @media (max-width: 1024px) {
         background-position: 0 ${({$cnt}) => // red 50% -60, -80 / blue 50% -100, -120 / red&blue 100% -160, -180, 0
-                                $cnt === 3 ? -60 : 
+                                $cnt === 3 ? 70 : 
                                 $cnt === 4 ? -80 :
                                 // $cnt === 5 ? -100 : 
                                 // $cnt === 6 ? -120 :
                                 $cnt === 5 ? -160 :
                                 $cnt === 6 ? -180 :
                                 $cnt >= 7 ? 0: 0}px;
-    }
+    } */
     background-position: 0 ${({$cnt}) => // red 50% -175, -210 / blue 50% -100, -120 / red&blue 100% -390, -430, -15
-                                $cnt === 3 ? -175 : 
-                                $cnt === 4 ? -210 :
+                                $cnt === 3 ? -230 :
+                                $cnt === 4 ? -260 :
                                 // $cnt === 5 ? -100 : 
                                 // $cnt === 6 ? -120 :
-                                $cnt === 5 ? -390 :
-                                $cnt === 6 ? -410 :
-                                $cnt >= 7 ? -15 : 0}px;
+                                $cnt === 5 ? -120 :
+                                $cnt === 6 ? -70 :
+                                $cnt >= 7 ? -10 : 0}px;
 `;
 
 export const WinningStreakBox = styled('div')<{$cnt:number; $type:string;}>`
