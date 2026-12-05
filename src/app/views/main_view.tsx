@@ -15,7 +15,6 @@ import PatchNote from "./patch_note";
 import MatchChampion from "./match_champion";
 import MatchPlayerV2 from "./match_player_v2";
 import MatchRankingV2 from "./match_ranking_v2";
-import MatchMainV2 from "./match_main_v2";
 import MainHeader from "./main_header";
 
 const MainView = () => {
